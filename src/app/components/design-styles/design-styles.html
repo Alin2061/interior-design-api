@@ -1,0 +1,40 @@
+<section class="intro">
+  <p class="eyebrow">Explore</p>
+  <h2>Design Styles</h2>
+  <p class="intro-text">{{ style_list.length }} styles to help you find the look that fits your room.</p>
+</section>
+
+<div class="container pb-5">
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+    @for (style of style_list; track style.style_id) {
+      <div class="col">
+        <div class="card style-card h-100">
+
+          <div class="card-header palette">
+            @for (colour of style.colour_palette; track colour.name) {
+              <span class="swatch" [style.background-color]="colour.hex" [title]="colour.name"></span>
+            }
+          </div>
+
+          <div class="card-body">
+            <h5 class="card-title text-capitalize">{{ style.name }}</h5>
+            <p class="card-text">{{ style.description }}</p>
+            <div class="d-flex flex-wrap gap-1">
+              @for (colour of style.colour_palette; track colour.name) {
+                <span class="badge colour-chip">{{ colour.name }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <span class="style-id"><i class="bi bi-palette"></i> {{ style.style_id }}</span>
+            <span class="view-link">View <i class="bi bi-arrow-right"></i></span>
+          </div>
+
+        </div>
+      </div>
+    }
+
+  </div>
+</div>
