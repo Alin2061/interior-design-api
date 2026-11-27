@@ -1,0 +1,61 @@
+.style-card {
+  border: none;
+  border-radius: var(--rs-radius);
+  overflow: hidden;
+  background: var(--rs-white);
+  box-shadow: var(--rs-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.style-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--rs-shadow-hover);
+}
+
+.palette {
+  display: flex;
+  gap: 6px;
+  height: 110px;
+  padding: 10px;
+  background: var(--rs-cream);
+  border-bottom: none;
+}
+
+.swatch {
+  flex: 1;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-size: 1.35rem;
+}
+
+.card-text {
+  color: var(--rs-muted);
+  font-size: 0.95rem;
+}
+
+.colour-chip {
+  background: var(--rs-cream);
+  color: var(--rs-green);
+  border: 1px solid var(--rs-border);
+  font-weight: 500;
+}
+
+.card-footer {
+  background: var(--rs-white);
+  border-top: 1px solid #f0e8de;
+}
+
+.style-id {
+  font-size: 0.85rem;
+  color: #8a8279;
+}
+
+.view-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--rs-terracotta);
+  text-decoration: none;
+}

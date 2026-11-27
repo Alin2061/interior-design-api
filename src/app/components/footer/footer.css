@@ -1,0 +1,41 @@
+.rs-footer {
+  background: var(--rs-green);
+  color: var(--rs-cream);
+  padding: 48px 0 24px;
+  margin-top: 64px;
+}
+
+.footer-brand {
+  color: var(--rs-cream);
+}
+
+.footer-text {
+  opacity: 0.8;
+  max-width: 360px;
+}
+
+h6 {
+  font-family: var(--rs-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  color: var(--rs-terracotta);
+  margin-bottom: 12px;
+}
+
+a {
+  color: var(--rs-cream);
+  text-decoration: none;
+  opacity: 0.85;
+  line-height: 2;
+}
+
+a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+hr {
+  border-color: rgba(247, 241, 234, 0.2);
+  margin: 32px 0 16px;
+}

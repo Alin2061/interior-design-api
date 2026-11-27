@@ -1,9 +1,7 @@
-<header class="brand">
-  <span class="brand-mark">RS</span>
-  <h1>Welcome to {{ title }}</h1>
-  <p class="tagline">{{ tagline }}</p>
-</header>
+<app-navigation></app-navigation>
 
-<app-design-styles></app-design-styles>
+<main>
+  <router-outlet />
+</main>
 
-<router-outlet />
+<app-footer></app-footer>

@@ -1,14 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { DesignStyles } from './components/design-styles/design-styles';
+import { Navigation } from './components/navigation/navigation';
+import { Footer } from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DesignStyles],
+  imports: [RouterOutlet, Navigation, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected title = 'Room Studio';
-  protected tagline = 'AI-assisted interior design, styled around you';
-}
+export class App {}

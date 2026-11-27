@@ -1,8 +1,103 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
+/* ---------- Design tokens (used everywhere) ---------- */
+:root {
+  --rs-green: #2F3E36;
+  --rs-terracotta: #C8794F;
+  --rs-terracotta-dark: #B0653D;
+  --rs-cream: #F7F1EA;
+  --rs-white: #FFFFFF;
+  --rs-ink: #2D2A26;
+  --rs-muted: #6B645C;
+  --rs-border: #E6DCCF;
+  --rs-sage: #8DA399;
+
+  --rs-radius: 16px;
+  --rs-shadow: 0 4px 14px rgba(47, 62, 54, 0.08);
+  --rs-shadow-hover: 0 14px 30px rgba(47, 62, 54, 0.18);
+
+  --rs-serif: 'Playfair Display', serif;
+  --rs-sans: 'Inter', sans-serif;
+}
+
+/* ---------- Base ---------- */
 body {
   margin: 0;
-  background: #f7f1ea;
-  font-family: 'Inter', sans-serif;
-  color: #2d2a26;
+  background: var(--rs-cream);
+  font-family: var(--rs-sans);
+  color: var(--rs-ink);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--rs-serif);
+  color: var(--rs-green);
+}
+
+main {
+  min-height: 70vh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rs-terracotta);
+  outline-offset: 2px;
+}
+
+/* ---------- Brand ---------- */
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--rs-terracotta);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--rs-serif);
+  font-weight: 700;
+}
+
+.brand-name {
+  font-family: var(--rs-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rs-green);
+}
+
+/* ---------- Buttons ---------- */
+.btn-rs {
+  background: var(--rs-terracotta);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+}
+
+.btn-rs:hover {
+  background: var(--rs-terracotta-dark);
+  color: #fff;
+}
+
+.btn-rs-outline {
+  background: transparent;
+  color: var(--rs-terracotta);
+  border: 1.5px solid var(--rs-terracotta);
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+}
+
+.btn-rs-outline:hover {
+  background: var(--rs-terracotta);
+  color: #fff;
+}
+
+/* ---------- Section headings ---------- */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rs-terracotta);
+  margin: 0;
 }

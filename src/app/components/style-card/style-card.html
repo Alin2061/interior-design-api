@@ -1,0 +1,24 @@
+<article class="card style-card h-100">
+
+  <div class="card-header palette">
+    @for (colour of designStyle().colour_palette; track colour.name) {
+      <span class="swatch" [style.background-color]="colour.hex" [title]="colour.name"></span>
+    }
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title text-capitalize">{{ designStyle().name }}</h3>
+    <p class="card-text">{{ designStyle().description }}</p>
+    <div class="d-flex flex-wrap gap-1">
+      @for (colour of designStyle().colour_palette; track colour.name) {
+        <span class="badge colour-chip">{{ colour.name }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <span class="style-id"><i class="bi bi-palette" aria-hidden="true"></i> {{ designStyle().style_id }}</span>
+    <a class="view-link stretched-link" routerLink="/styles">View <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </div>
+
+</article>

@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg rs-navbar sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" (click)="closeMenu()">
+      <span class="brand-mark">RS</span>
+      <span class="brand-name">Room Studio</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="mainNav"
+            aria-label="Toggle navigation">
+      <i class="bi" [class.bi-list]="!menuOpen()" [class.bi-x-lg]="menuOpen()"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav" [class.show]="menuOpen()">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/styles" routerLinkActive="active" (click)="closeMenu()">Styles</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active" (click)="closeMenu()">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/designs" routerLinkActive="active" (click)="closeMenu()">My Designs</a>
+        </li>
+      </ul>
+
+      <a class="btn btn-rs" routerLink="/login" (click)="closeMenu()">Log in</a>
+    </div>
+
+  </div>
+</nav>

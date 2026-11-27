@@ -1,0 +1,41 @@
+.rs-navbar {
+  background: rgba(247, 241, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rs-border);
+  padding: 0.75rem 0;
+}
+
+.nav-link {
+  color: var(--rs-ink);
+  font-weight: 500;
+  margin: 0 0.5rem;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--rs-terracotta);
+}
+
+.nav-link.active {
+  color: var(--rs-green);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--rs-terracotta);
+}
+
+.navbar-toggler {
+  border: none;
+  font-size: 1.6rem;
+  color: var(--rs-green);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}

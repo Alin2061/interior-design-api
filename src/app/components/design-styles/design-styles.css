@@ -1,94 +1,16 @@
 .intro {
   max-width: 900px;
-  margin: 48px auto 32px;
+  margin: 56px auto 40px;
   padding: 0 20px;
   text-align: center;
 }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #c8794f;
-  margin: 0;
-}
-
-.intro h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.4rem;
-  color: #2f3e36;
+.intro h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
   margin: 6px 0;
 }
 
 .intro-text {
-  color: #6b645c;
+  color: var(--rs-muted);
   margin: 0;
-}
-
-/* Card */
-.style-card {
-  border: none;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 4px 14px rgba(47, 62, 54, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.style-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(47, 62, 54, 0.18);
-}
-
-/* Colour palette strip */
-.palette {
-  display: flex;
-  gap: 6px;
-  height: 110px;
-  padding: 10px;
-  background: #f7f1ea;
-  border-bottom: none;
-}
-
-.swatch {
-  flex: 1;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-}
-
-/* Card text */
-.card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.35rem;
-  color: #2f3e36;
-}
-
-.card-text {
-  color: #6b645c;
-  font-size: 0.95rem;
-}
-
-.colour-chip {
-  background: #f7f1ea;
-  color: #2f3e36;
-  border: 1px solid #e6dccf;
-  font-weight: 500;
-}
-
-/* Footer */
-.card-footer {
-  background: #ffffff;
-  border-top: 1px solid #f0e8de;
-}
-
-.style-id {
-  font-size: 0.85rem;
-  color: #8a8279;
-}
-
-.view-link {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #c8794f;
 }

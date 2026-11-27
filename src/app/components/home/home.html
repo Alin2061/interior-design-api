@@ -1,0 +1,73 @@
+<!-- HERO -->
+<section class="hero" style="background-image: url('/images/hero-living-room.png');">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">AI-assisted interior design</p>
+      <h1 class="hero-title">Design a room that feels like you</h1>
+      <p class="hero-lead">
+        Tell us about your room, your style and your budget.
+        Room Studio suggests real furniture that fits all three.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a routerLink="/designs" class="btn btn-rs">
+          Start a design <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a routerLink="/styles" class="btn btn-rs-outline">Browse styles</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="container how">
+  <div class="text-center mb-5">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">Three steps to a room you love</h2>
+  </div>
+
+  <div class="row g-4">
+    @for (step of steps; track step.number) {
+      <div class="col-md-4">
+        <div class="step-card h-100">
+          <span class="step-number">0{{ step.number }}</span>
+          <div class="step-icon">
+            <i [class]="'bi ' + step.icon" aria-hidden="true"></i>
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- FEATURED STYLES -->
+<section class="container featured">
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+      <p class="eyebrow">Explore</p>
+      <h2 class="section-title mb-0">Design Styles</h2>
+    </div>
+    <a routerLink="/styles" class="view-all">
+      View all styles <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  @if (loading()) {
+    <div class="text-center py-4">
+      <div class="spinner-border" role="status"></div>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alert alert-warning" role="alert">{{ error() }}</div>
+  }
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @for (style of featured(); track style.style_id) {
+      <div class="col">
+        <app-style-card [designStyle]="style" />
+      </div>
+    }
+  </div>
+</section>
