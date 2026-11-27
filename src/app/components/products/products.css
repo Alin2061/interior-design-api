@@ -215,3 +215,9 @@
     position: static;
   }
 }
+
+
+.no-reviews {
+  color: var(--rs-muted);
+  font-style: italic;
+}

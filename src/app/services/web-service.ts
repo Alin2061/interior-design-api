@@ -6,7 +6,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 })
 export class WebService {
 
-  private apiUrl = '/api/v1.0';
+  private apiUrl = 'http://127.0.0.1:5001/api/v1.0';
 
   constructor(private http: HttpClient) {}
 
@@ -25,5 +25,9 @@ export class WebService {
     }
 
     return this.http.get<any>(this.apiUrl + '/products', { params });
+  }
+
+  getProduct(id: string) {
+    return this.http.get<any>(this.apiUrl + '/products/' + id);
   }
 }
