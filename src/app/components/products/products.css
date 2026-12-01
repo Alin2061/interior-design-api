@@ -12,7 +12,6 @@
   color: var(--rs-muted);
 }
 
-/* ---------- Filter panel ---------- */
 .filter-panel {
   background: var(--rs-white);
   border: 1px solid var(--rs-border);
@@ -78,7 +77,6 @@
   color: var(--rs-terracotta);
 }
 
-/* ---------- Product cards ---------- */
 .product-card {
   position: relative;
   display: flex;
@@ -147,6 +145,11 @@
   margin-left: 4px;
 }
 
+.no-reviews {
+  color: var(--rs-muted);
+  font-style: italic;
+}
+
 .price-label {
   display: block;
   font-size: 0.75rem;
@@ -177,7 +180,6 @@
   margin: 12px 0 0;
 }
 
-/* ---------- Empty state ---------- */
 .empty-state {
   background: var(--rs-white);
   border: 1px dashed var(--rs-border);
@@ -186,7 +188,6 @@
   color: var(--rs-green);
 }
 
-/* ---------- Pagination ---------- */
 .rs-pagination .page-link {
   width: 40px;
   height: 40px;
@@ -209,15 +210,8 @@
   opacity: 0.4;
 }
 
-/* ---------- Mobile ---------- */
 @media (max-width: 991px) {
   .filter-panel {
     position: static;
   }
-}
-
-
-.no-reviews {
-  color: var(--rs-muted);
-  font-style: italic;
 }

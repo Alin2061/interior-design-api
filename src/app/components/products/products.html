@@ -1,164 +1,236 @@
-<div class="container page-wrap">
+<section class="container page-head">
+  <p class="eyebrow">Shop the look</p>
+  <h1>Products</h1>
+  <p class="text-muted-rs">Furniture, decor, lighting and paint from our partner retailers.</p>
+</section>
 
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
-      <li class="breadcrumb-item"><a routerLink="/products">Products</a></li>
-      @if (product()) {
-        <li class="breadcrumb-item active" aria-current="page">{{ product().name }}</li>
-      }
-    </ol>
-  </nav>
+<div class="container pb-5">
+  <div class="row g-4">
 
-  @if (loading()) {
-    <div class="text-center py-5">
-      <div class="spinner-border" role="status"></div>
-      <p class="mt-3 text-muted-rs">Loading product...</p>
-    </div>
-  }
+    <!-- ================= FILTERS ================= -->
+    <aside class="col-lg-3">
+      <button class="btn btn-rs-outline w-100 d-lg-none mb-3" type="button"
+              (click)="showFilters.set(!showFilters())" [attr.aria-expanded]="showFilters()">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+        {{ showFilters() ? 'Hide filters' : 'Show filters' }}
+      </button>
 
-  @if (error()) {
-    <div class="empty-state text-center">
-      <i class="bi bi-exclamation-circle display-5" aria-hidden="true"></i>
-      <h1 class="h4 mt-3">{{ error() }}</h1>
-      <a routerLink="/products" class="btn btn-rs mt-2">Back to products</a>
-    </div>
-  }
+      <div class="filter-panel d-lg-block" [class.d-none]="!showFilters()">
 
-  @if (product(); as p) {
-    <div class="row g-5 align-items-start">
+        <form (ngSubmit)="applyFilters()" role="search">
+          <label for="search" class="filter-label">Search</label>
+          <div class="input-group mb-4">
+            <input id="search" name="q" type="search" class="form-control"
+                   placeholder="Sofa, lamp, rug..." [(ngModel)]="q">
+            <button class="btn btn-rs" type="submit" aria-label="Search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
 
-      <!-- ===== Left: colour visual ===== -->
-      <div class="col-lg-6">
-        <div class="visual">
-          <span class="category-badge">
-            <i [class]="'bi ' + categoryIcon(p.category)" aria-hidden="true"></i> {{ p.category }}
-          </span>
-          <span class="colour-orb" [style.background-color]="selectedVariant()?.hex"></span>
-          <span class="colour-caption">{{ selectedVariant()?.colour }} · {{ selectedVariant()?.material }}</span>
+        <fieldset class="mb-4">
+          <legend class="filter-label">Category</legend>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="category" id="cat-all" value=""
+                   [ngModel]="category" (ngModelChange)="category = $event; applyFilters()">
+            <label class="form-check-label" for="cat-all">All</label>
+          </div>
+          @for (cat of categories; track cat) {
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="category" [id]="'cat-' + cat" [value]="cat"
+                     [ngModel]="category" (ngModelChange)="category = $event; applyFilters()">
+              <label class="form-check-label text-capitalize" [for]="'cat-' + cat">{{ cat }}</label>
+            </div>
+          }
+        </fieldset>
+
+        <fieldset class="mb-4">
+          <legend class="filter-label">Style</legend>
+          @for (s of styleNames(); track s) {
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" [id]="'style-' + s"
+                     [checked]="selectedStyles.includes(s)" (change)="toggleStyle(s)">
+              <label class="form-check-label text-capitalize" [for]="'style-' + s">{{ s }}</label>
+            </div>
+          }
+        </fieldset>
+
+        <fieldset class="mb-4">
+          <legend class="filter-label">Price (£)</legend>
+          <div class="d-flex gap-2 align-items-center">
+            <input type="number" class="form-control" min="0" placeholder="Min" aria-label="Minimum price"
+                   [ngModel]="minPrice" (ngModelChange)="minPrice = $event" (change)="applyFilters()">
+            <span aria-hidden="true">–</span>
+            <input type="number" class="form-control" min="0" placeholder="Max" aria-label="Maximum price"
+                   [ngModel]="maxPrice" (ngModelChange)="maxPrice = $event" (change)="applyFilters()">
+          </div>
+        </fieldset>
+
+        <label for="rating" class="filter-label">Minimum rating</label>
+        <select id="rating" class="form-select mb-4"
+                [ngModel]="minRating" (ngModelChange)="minRating = $event; applyFilters()">
+          <option value="">Any rating</option>
+          <option value="4">4★ & up</option>
+          <option value="3">3★ & up</option>
+          <option value="2">2★ & up</option>
+        </select>
+
+        <button type="button" class="btn btn-link clear-link p-0" (click)="clearFilters()">
+          Clear all filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="col-lg-9" aria-label="Product results">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <p class="mb-0 text-muted-rs" aria-live="polite">
+          @if (!loading()) {
+            @if (total() > 0) {
+              Showing {{ rangeStart() }}–{{ rangeEnd() }} of {{ total() }} products
+            } @else {
+              0 products
+            }
+          }
+        </p>
+        <div class="d-flex align-items-center gap-2">
+          <label for="sort" class="small text-muted-rs mb-0">Sort by</label>
+          <select id="sort" class="form-select form-select-sm sort-select"
+                  [ngModel]="sort" (ngModelChange)="sort = $event; applyFilters()">
+            @for (option of sortOptions; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
         </div>
       </div>
 
-      <!-- ===== Right: details ===== -->
-      <div class="col-lg-6">
-        <p class="eyebrow">{{ p.product_id }}</p>
-        <h1 class="product-title">{{ p.name }}</h1>
-
-        @if (p.ratings?.count > 0) {
-          <div class="rating mb-3" [attr.aria-label]="'Rated ' + p.ratings.average + ' out of 5'">
-            @for (i of [1, 2, 3, 4, 5]; track i) {
-              <i class="bi" aria-hidden="true"
-                 [class.bi-star-fill]="p.ratings.average >= i"
-                 [class.bi-star-half]="p.ratings.average >= i - 0.5 && p.ratings.average < i"
-                 [class.bi-star]="p.ratings.average < i - 0.5"></i>
-            }
-            <span class="rating-text">{{ p.ratings.average }} · {{ p.ratings.count }} reviews</span>
-          </div>
-        } @else {
-          <p class="text-muted-rs fst-italic mb-3">No reviews yet</p>
-        }
-
-        <p class="price">£{{ selectedVariant()?.price.amount | number: '1.2-2' }}</p>
-
-        <p class="stock"
-           [class.stock-in]="selectedVariant()?.stock > 5"
-           [class.stock-low]="selectedVariant()?.stock > 0 && selectedVariant()?.stock <= 5"
-           [class.stock-out]="selectedVariant()?.stock === 0">
-          <i class="bi bi-circle-fill" aria-hidden="true"></i>
-          {{ stockLabel(selectedVariant()?.stock) }}
-        </p>
-
-        <h2 class="detail-label">Colour</h2>
-        <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Choose a colour">
-          @for (v of p.variants; track v.variant_id) {
-            <button type="button" class="variant-btn"
-                    [class.selected]="v.variant_id === selectedVariant()?.variant_id"
-                    [attr.aria-pressed]="v.variant_id === selectedVariant()?.variant_id"
-                    (click)="selectVariant(v)">
-              <span class="dot" [style.background-color]="v.hex"></span>
-              <span>{{ v.colour }}</span>
+      @if (activeFilters().length > 0) {
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          @for (chip of activeFilters(); track chip.key + chip.value) {
+            <button type="button" class="filter-chip" (click)="removeFilter(chip)"
+                    [attr.aria-label]="'Remove filter ' + chip.label">
+              {{ chip.label }} <i class="bi bi-x" aria-hidden="true"></i>
             </button>
           }
         </div>
+      }
 
-        <h2 class="detail-label">Suits these styles</h2>
-        <div class="d-flex flex-wrap gap-2 mb-4">
-          @for (s of p.styles; track s) {
-            <a class="style-chip" routerLink="/products" [queryParams]="{ style: s }">{{ s }}</a>
-          }
+      @if (error()) {
+        <div class="alert alert-warning" role="alert">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ error() }}
         </div>
+      }
 
-        @if (p.dimensions) {
-          <h2 class="detail-label">Dimensions</h2>
-          <p class="mb-4">
-            {{ p.dimensions.length }} × {{ p.dimensions.width }} × {{ p.dimensions.height }} {{ p.dimensions.unit }}
-            <span class="text-muted-rs">(L × W × H)</span>
-          </p>
-        }
-
-        <div class="retailer-card">
-          <div class="d-flex justify-content-between flex-wrap gap-3">
-            <div>
-              <h2 class="detail-label mb-1">Sold by</h2>
-              <p class="retailer-name">{{ p.retailer.name }}</p>
-              <p class="text-muted-rs mb-0">
-                <i class="bi bi-geo-alt" aria-hidden="true"></i> {{ p.retailer.city }}
-              </p>
-            </div>
-            <div class="text-md-end">
-              <p class="mb-0">
-                <i class="bi bi-truck" aria-hidden="true"></i>
-                @if (p.retailer.delivery?.cost === 0) {
-                  Free delivery
-                } @else {
-                  £{{ p.retailer.delivery?.cost | number: '1.2-2' }} delivery
-                }
-              </p>
-              <p class="small text-muted-rs mb-0">Arrives in {{ p.retailer.delivery?.days }} days</p>
-            </div>
-          </div>
-
-          @if (mapUrl(); as url) {
-            <iframe class="map" [src]="url" loading="lazy"
-                    [title]="'Map showing ' + p.retailer.name + ' in ' + p.retailer.city"></iframe>
-          }
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== Reviews ===== -->
-    <section class="reviews" aria-labelledby="reviews-title">
-      <p class="eyebrow">Reviews</p>
-      <h2 id="reviews-title" class="section-title mb-4">What customers say</h2>
-
-      @if (p.ratings?.reviews?.length) {
-        <div class="row g-4">
-          @for (r of p.ratings.reviews; track r.review_id) {
-            <div class="col-md-6">
-              <article class="review-card h-100">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="rating" [attr.aria-label]="'Rated ' + r.score + ' out of 5'">
-                    @for (i of [1, 2, 3, 4, 5]; track i) {
-                      <i class="bi" aria-hidden="true" [class.bi-star-fill]="r.score >= i" [class.bi-star]="r.score < i"></i>
-                    }
-                  </div>
-                  <time class="small text-muted-rs" [attr.datetime]="r.date">{{ r.date | date: 'd MMM y' }}</time>
+      @if (loading()) {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+          @for (n of [1, 2, 3, 4, 5, 6]; track n) {
+            <div class="col">
+              <div class="product-card placeholder-glow" aria-hidden="true">
+                <div class="product-visual placeholder w-100"></div>
+                <div class="p-3">
+                  <span class="placeholder col-8 mb-2"></span>
+                  <span class="placeholder col-5"></span>
                 </div>
-                <p class="mb-2">"{{ r.comment }}"</p>
-                <p class="small text-muted-rs mb-0">
-                  <i class="bi bi-person-circle" aria-hidden="true"></i> Customer {{ r.user_id }}
-                </p>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @if (!loading() && !error() && products().length === 0) {
+        <div class="empty-state text-center">
+          <i class="bi bi-search display-5" aria-hidden="true"></i>
+          <h2 class="h4 mt-3">No products match your filters</h2>
+          <p class="text-muted-rs">Try removing a filter or searching for something else.</p>
+          <button class="btn btn-rs" type="button" (click)="clearFilters()">Clear all filters</button>
+        </div>
+      }
+
+      @if (!loading()) {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+          @for (product of products(); track product._id) {
+            <div class="col">
+              <article class="product-card h-100">
+
+                <div class="product-visual">
+                  <span class="category-badge">
+                    <i [class]="'bi ' + categoryIcon(product.category)" aria-hidden="true"></i>
+                    {{ product.category }}
+                  </span>
+                  <span class="colour-orb"
+                        [style.background-color]="product.variants[0]?.hex"
+                        [title]="product.variants[0]?.colour"></span>
+                </div>
+
+                <div class="product-body">
+                  <h3 class="product-name">{{ product.name }}</h3>
+
+                  @if (product.ratings?.count > 0) {
+                    <div class="rating" [attr.aria-label]="'Rated ' + product.ratings.average + ' out of 5'">
+                      @for (i of [1, 2, 3, 4, 5]; track i) {
+                        <i class="bi" aria-hidden="true"
+                           [class.bi-star-fill]="product.ratings.average >= i"
+                           [class.bi-star-half]="product.ratings.average >= i - 0.5 && product.ratings.average < i"
+                           [class.bi-star]="product.ratings.average < i - 0.5"></i>
+                      }
+                      <span class="rating-count">({{ product.ratings.count }})</span>
+                    </div>
+                  } @else {
+                    <p class="rating no-reviews">No reviews yet</p>
+                  }
+
+                  <div class="d-flex justify-content-between align-items-end mt-auto">
+                    <div>
+                      @if (product.variants.length > 1) {
+                        <span class="price-label">From</span>
+                      }
+                      <span class="price">£{{ lowestPrice(product) | number: '1.2-2' }}</span>
+                    </div>
+                    <div class="variant-dots">
+                      @for (v of product.variants; track v.variant_id) {
+                        <span class="dot" [style.background-color]="v.hex" [title]="v.colour"></span>
+                      }
+                    </div>
+                  </div>
+
+                  <p class="retailer">
+                    <i class="bi bi-shop" aria-hidden="true"></i>
+                    {{ product.retailer.name }} · {{ product.retailer.city }}
+                  </p>
+                </div>
+
+                <a [routerLink]="['/products', product._id]" class="stretched-link"
+                   [attr.aria-label]="'View ' + product.name"></a>
               </article>
             </div>
           }
         </div>
-      } @else {
-        <div class="empty-state text-center">
-          <i class="bi bi-chat-square-text display-6" aria-hidden="true"></i>
-          <p class="mt-3 mb-0">No reviews yet for this product.</p>
-        </div>
-      }
-    </section>
-  }
 
+        @if (totalPages() > 1) {
+          <nav class="mt-5" aria-label="Product pages">
+            <ul class="pagination justify-content-center rs-pagination">
+              <li class="page-item" [class.disabled]="page === 1">
+                <button class="page-link" type="button" (click)="goToPage(page - 1)" aria-label="Previous page">
+                  <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+              </li>
+              @for (p of visiblePages(); track p) {
+                <li class="page-item" [class.active]="p === page">
+                  <button class="page-link" type="button" (click)="goToPage(p)"
+                          [attr.aria-current]="p === page ? 'page' : null">{{ p }}</button>
+                </li>
+              }
+              <li class="page-item" [class.disabled]="page === totalPages()">
+                <button class="page-link" type="button" (click)="goToPage(page + 1)" aria-label="Next page">
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        }
+      }
+
+    </section>
+  </div>
 </div>
